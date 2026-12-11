@@ -1,14 +1,15 @@
-const canvas = document.getElementById('c');
+
+  const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({canvas, antialias: true});
 renderer.setPixelRatio(window.devicePixelRatio);
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0x0b0810, 0.02);
 
-const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.1, 1000);
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
 camera.position.set(0, 4, 12);
 
 const hemi = new THREE.HemisphereLight(0xffe8c8, 0x402844, 0.9);
@@ -70,8 +71,8 @@ spawn(50);
 
 const clock = new THREE.Clock();
 function animate(){
-  const dt = clock.getDelta();
   requestAnimationFrame(animate);
+  const dt = clock.getDelta();
 
   flowers.forEach(f=>{
     f.scale.lerp(new THREE.Vector3(f.userData.targetScale,f.userData.targetScale,f.userData.targetScale), 0.06);
@@ -87,14 +88,13 @@ animate();
 
 window.addEventListener('resize', ()=> {
   renderer.setSize(window.innerWidth, window.innerHeight);
-  camera.aspect = innerWidth/innerHeight;
+  camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
 });
 
 document.getElementById('count').addEventListener('input', (e)=>{
   const target = parseInt(e.target.value,10);
   document.getElementById('countLabel').textContent = target;
-  // mevcut çiçek sayısını ayarla
   const diff = target - root.children.length;
   if(diff>0) spawn(diff);
   else if(diff<0){
@@ -106,3 +106,4 @@ document.getElementById('count').addEventListener('input', (e)=>{
     }
   }
 });
+
